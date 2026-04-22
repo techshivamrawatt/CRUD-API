@@ -14,10 +14,6 @@ from django.views.decorators.csrf import csrf_exempt
 @method_decorator(csrf_exempt, name='dispatch')
 class Student_Api(View):
     def get(self, request, *args, **kwargs):
-        # json_data = request.body
-        # stream = io.BytesIO(json_data)
-        # python_data = JSONParser().parse(stream)
-        # id = python_data.get('id')
         id = request.GET.get('id')
         if id is not None:
             stu = Students.objects.get(id=id)
