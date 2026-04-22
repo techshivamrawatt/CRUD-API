@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student GET API</title>
+    <link rel="stylesheet" href="/frontend/static/css/view.css">
+</head>
+
+<body>
+
+<h2>Student Data (GET API)</h2>
+
+<input type="number" id="id" placeholder="Enter ID">
+<button onclick="getSingle()">Get Student</button>
+
+<br><br>
+
+<button onclick="getAll()">Get All Students</button>
+
+<hr>
+
+<!-- 👇 Table will show here -->
+<table id="table" border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Roll</th>
+            <th>City</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+
+const url = "http://127.0.0.1:8000/student-api/";
+
+// 👉 render table function
+function renderTable(data) {
+    let tbody = document.getElementById("tableBody");
+    tbody.innerHTML = "";
+
+    // single object or array handle
+    let list = Array.isArray(data) ? data : [data];
+
+    list.forEach(item => {
+        let row = `
+            <tr>
+                <td>${item.id}</td>
+                <td>${item.name}</td>
+                <td>${item.roll}</td>
+                <td>${item.city}</td>
+            </tr>
+        `;
+        tbody.innerHTML += row;
+    });
+}
+
+// 👉 Single student
+async function getSingle() {
+    let id = document.getElementById("id").value;
+
+    if (!id) {
+        alert("ID required");
+        return;
+    }
+
+    let response = await fetch(`${url}?id=${id}`);
+    let data = await response.json();
+
+    renderTable(data);
+}
+
+// 👉 All students
+async function getAll() {
+    let response = await fetch(url);
+    let data = await response.json();
+
+    renderTable(data);
+}
+
+</script>
+
+</body>
+</html>
